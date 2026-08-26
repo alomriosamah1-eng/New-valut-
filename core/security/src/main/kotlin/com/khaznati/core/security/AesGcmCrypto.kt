@@ -136,6 +136,65 @@ object AesGcmCrypto {
         return cipher.doFinal(ct)
     }
 
+    // ---------- Random-access (seekable) chunk API ----------
+
+    /** Parsed vault file header for random-access decryption. */
+    class Header internal constructor(val noncePrefix: ByteArray)
+
+    /** Reads and validates the 13-byte header from a random-access source. */
+    fun readHeader(headerBytes: ByteArray): Header {
+        if (headerBytes.size != HEADER_SIZE) throw GeneralSecurityException("Bad header length")
+        if (!headerBytes.copyOfRange(0, 4).contentEquals(MAGIC) || headerBytes[4] != VERSION) {
+            throw GeneralSecurityException("Not a vault file or unsupported version")
+        }
+        return Header(headerBytes.copyOfRange(5, HEADER_SIZE))
+    }
+
+    /** Plaintext size of the chunk with the given ciphertext size (chunk cipher length). */
+    fun chunkPlaintextLength(cipherChunkLength: Int): Int {
+        if (cipherChunkLength < TAG_BYTES) throw GeneralSecurityException("Truncated ciphertext chunk")
+        return cipherChunkLength - TAG_BYTES
+    }
+
+    /**
+     * Decrypts ONE ciphertext chunk at [index] — used for seekable media playback.
+     * Authentication is per chunk: tampering anywhere fails the GCM tag.
+     */
+    fun decryptChunk(
+        cipherChunk: ByteArray,
+        length: Int,
+        key: ByteArray,
+        header: Header,
+        index: Long,
+    ): ByteArray {
+        require(key.size == KEY_BYTES) { "Key must be 256-bit" }
+        if (length < TAG_BYTES) throw GeneralSecurityException("Truncated ciphertext chunk")
+        val nonce = chunkNonce(header.noncePrefix, index)
+        val cipher = newCipher()
+        cipher.init(Cipher.DECRYPT_MODE, SecretKeySpec(key, "AES"), GCMParameterSpec(TAG_BYTES * 8, nonce))
+        cipher.updateAAD(aad(header.noncePrefix, index))
+        return cipher.doFinal(cipherChunk, 0, length)
+    }
+
+    /** Total number of ciphertext bytes for [plaintextSize] bytes of content. */
+    fun cipherLengthFor(plaintextSize: Long): Long {
+        if (plaintextSize == 0L) return 0L
+        val fullChunks = plaintextSize / CHUNK_SIZE
+        val remainder = plaintextSize % CHUNK_SIZE
+        return fullChunks * (CHUNK_SIZE + TAG_BYTES) + if (remainder > 0) remainder + TAG_BYTES else 0L
+    }
+
+    /** Inverse of [cipherLengthFor]: plaintext size given the ciphertext payload size. */
+    fun plaintextLengthFor(cipherPayloadSize: Long): Long {
+        if (cipherPayloadSize == 0L) return 0L
+        val encChunk = CHUNK_SIZE + TAG_BYTES
+        val fullChunks = cipherPayloadSize / encChunk
+        val remainder = cipherPayloadSize % encChunk
+        return fullChunks * CHUNK_SIZE + if (remainder > 0) remainder - TAG_BYTES else 0L
+    }
+
+    const val HEADER_LENGTH: Int = HEADER_SIZE
+
     private fun newCipher(): Cipher = Cipher.getInstance(TRANSFORMATION)
 
     private fun chunkNonce(prefix: ByteArray, index: Long): ByteArray {

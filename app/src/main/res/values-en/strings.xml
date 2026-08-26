@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Khaznati</string>
+
+    <!-- Common -->
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="confirm">Confirm</string>
+    <string name="ok">OK</string>
+    <string name="search">Search</string>
+    <string name="close">Close</string>
+    <string name="share">Share</string>
+    <string name="export">Export</string>
+    <string name="import_">Import</string>
+    <string name="favorite">Favorite</string>
+    <string name="add_favorite">Add to favorites</string>
+    <string name="remove_favorite">Remove from favorites</string>
+    <string name="restore">Restore</string>
+    <string name="delete_forever">Delete forever</string>
+    <string name="retry">Retry</string>
+    <string name="copied">Copied</string>
+    <string name="loading">Loading…</string>
+    <string name="error_generic">An unexpected error occurred</string>
+    <string name="items_count">%1$d items</string>
+    <string name="size_bytes">%1$.1f B</string>
+    <string name="size_kb">%1$.1f KB</string>
+    <string name="size_mb">%1$.1f MB</string>
+    <string name="size_gb">%1$.2f GB</string>
+    <string name="sort">Sort</string>
+    <string name="filter">Filter</string>
+    <string name="all">All</string>
+
+    <!-- Gate / lock -->
+    <string name="gate_tagline">Your private vault — your data belongs to you alone</string>
+    <string name="vaults_title">Vaults</string>
+    <string name="vaults_subtitle">Choose a vault to unlock</string>
+    <string name="create_vault">Create new vault</string>
+    <string name="unlock_vault">Unlock vault</string>
+    <string name="enter_pin">Enter PIN</string>
+    <string name="wrong_pin">Wrong PIN</string>
+    <string name="unlock">Unlock</string>
+    <string name="use_biometric">Use biometrics</string>
+    <string name="forgot_pin">Forgot PIN?</string>
+    <string name="locked_until">Locked until %1$s</string>
+    <string name="attempts_left">Attempts left before temporary lock: %1$d</string>
+    <string name="biometric_title">Unlock Khaznati</string>
+    <string name="biometric_subtitle">Confirm your identity to open the vault</string>
+    <string name="biometric_negative">Use PIN</string>
+    <string name="biometric_unavailable">Biometric authentication is unavailable on this device</string>
+
+    <!-- Recovery -->
+    <string name="recovery_title">Recover with security questions</string>
+    <string name="recovery_subtitle">Answer both security questions to regain access</string>
+    <string name="recovery_answer">Answer</string>
+    <string name="recovery_failed">Incorrect answers</string>
+    <string name="recovery_success_then_change_pin">Verified! Set a new PIN</string>
+
+    <!-- Onboarding / vault creation -->
+    <string name="onboarding_welcome">Welcome to Khaznati</string>
+    <string name="onboarding_pitch">A fully offline private vault: photos, files, passwords and money — encrypted on your device only.</string>
+    <string name="onboarding_start">Create your first vault</string>
+    <string name="vault_name_label">Vault name</string>
+    <string name="vault_name_hint">e.g. Personal vault</string>
+    <string name="choose_pin">Choose a PIN (4–12 digits)</string>
+    <string name="confirm_pin">Re-enter PIN</string>
+    <string name="pin_mismatch">PINs do not match</string>
+    <string name="pin_weak">Weak PIN: %1$s</string>
+    <string name="pin_weak_short">Too short</string>
+    <string name="pin_weak_long">Too long</string>
+    <string name="pin_weak_not_digits">Digits only</string>
+    <string name="pin_weak_same">Repeated digits</string>
+    <string name="pin_weak_sequential">Sequential digits</string>
+    <string name="recovery_setup_title">Security questions</string>
+    <string name="recovery_setup_subtitle">Used to recover access if you forget your PIN. Pick answers only you know.</string>
+    <string name="recovery_q1">Question 1</string>
+    <string name="recovery_q2">Question 2</string>
+    <string name="recovery_q1_hint">e.g. Name of your first school?</string>
+    <string name="recovery_q2_hint">e.g. City where you were born?</string>
+    <string name="recovery_a1_hint">Answer 1</string>
+    <string name="recovery_a2_hint">Answer 2</string>
+    <string name="finish">Finish</string>
+    <string name="vault_created">Vault created</string>
+    <string name="creating_vault">Creating vault and sealing its keys…</string>
+
+    <!-- Home -->
+    <string name="home">Home</string>
+    <string name="media">Media</string>
+    <string name="photos">Photos</string>
+    <string name="videos">Videos</string>
+    <string name="audio">Audio</string>
+    <string name="notes">Notes</string>
+    <string name="documents">Documents</string>
+    <string name="accounts">Accounts &amp; passwords</string>
+    <string name="finance">Expenses &amp; debts</string>
+    <string name="expenses">Expenses</string>
+    <string name="debts">Debts</string>
+    <string name="trash">Trash</string>
+    <string name="settings">Settings</string>
+    <string name="about">About</string>
+    <string name="lock_now">Lock now</string>
+    <string name="home_greeting">Vault: %1$s</string>
+
+    <!-- Media -->
+    <string name="import_media">Import media</string>
+    <string name="import_media_dialog_title">After import</string>
+    <string name="import_media_dialog_message">Delete the original files from the device? Only the encrypted copies will remain inside the vault.</string>
+    <string name="delete_originals">Delete originals</string>
+    <string name="keep_originals">Keep originals</string>
+    <string name="importing">Importing %1$d/%2$d</string>
+    <string name="import_done">Imported %1$d items</string>
+    <string name="import_failed_count">Failed to import %1$d items</string>
+    <string name="delete_originals_consent_title">Delete original files?</string>
+    <string name="empty_media">No media yet</string>
+    <string name="empty_media_hint">Tap + to import photos, videos or recordings</string>
+    <string name="export_done">Exported</string>
+    <string name="export_failed">Export failed</string>
+    <string name="export_integrity_ok">File integrity verified (SHA-256)</string>
+    <string name="export_integrity_bad">Warning: could not verify file integrity</string>
+    <string name="choose_export_folder">Choose export folder</string>
+
+    <!-- Notes -->
+    <string name="new_note">New note</string>
+    <string name="note_title">Title</string>
+    <string name="note_body">Write your note here…</string>
+    <string name="empty_notes">No notes yet</string>
+    <string name="empty_notes_hint">Tap + to write your first encrypted note</string>
+    <string name="note_saved">Note saved</string>
+
+    <!-- Documents -->
+    <string name="import_document">Import document</string>
+    <string name="empty_docs">No documents yet</string>
+    <string name="empty_docs_hint">Import PDF, Word or any other files</string>
+    <string name="open_document">Open</string>
+
+    <!-- Accounts -->
+    <string name="new_account">New account</string>
+    <string name="account_label">Account name</string>
+    <string name="account_username">Username</string>
+    <string name="account_password">Password</string>
+    <string name="account_url">Website (optional)</string>
+    <string name="account_notes">Notes (optional)</string>
+    <string name="empty_accounts">No saved accounts</string>
+    <string name="empty_accounts_hint">Store your accounts and passwords encrypted</string>
+    <string name="password_copied_warning">Password copied — the clipboard will be cleared automatically</string>
+
+    <!-- Finance -->
+    <string name="new_expense">New expense</string>
+    <string name="new_debt">New debt</string>
+    <string name="expense_title">Description</string>
+    <string name="amount">Amount</string>
+    <string name="currency">Currency</string>
+    <string name="category">Category</string>
+    <string name="date">Date</string>
+    <string name="income">Income</string>
+    <string name="expense">Expense</string>
+    <string name="debt_person">Person</string>
+    <string name="debt_direction_owed_to_me">Owed to me</string>
+    <string name="debt_direction_i_owe">I owe</string>
+    <string name="due_date">Due date (optional)</string>
+    <string name="settled">Settled</string>
+    <string name="not_settled">Not settled</string>
+    <string name="mark_settled">Mark as settled</string>
+    <string name="total_income">Total income</string>
+    <string name="total_expenses">Total expenses</string>
+    <string name="balance">Balance</string>
+    <string name="empty_finance">No finance records</string>
+    <string name="empty_finance_hint">Track your expenses and debts here</string>
+
+    <!-- Search -->
+    <string name="search_hint">Search media, notes, documents, accounts…</string>
+    <string name="search_empty">No results for “%1$s”</string>
+    <string name="search_results">Results</string>
+
+    <!-- Trash -->
+    <string name="empty_trash">Trash is empty</string>
+    <string name="empty_trash_hint">Deleted items stay here for 30 days before auto-purge</string>
+    <string name="empty_trash_now">Empty trash</string>
+    <string name="empty_trash_confirm">All trash items will be deleted forever. This cannot be undone.</string>
+    <string name="item_restored">Restored</string>
+    <string name="item_deleted_forever">Deleted forever</string>
+    <string name="deleted_days_ago">Deleted %1$d days ago</string>
+
+    <!-- Delete confirms -->
+    <string name="delete_confirm_title">Delete item?</string>
+    <string name="delete_confirm_message">The item will move to the trash.</string>
+    <string name="delete_forever_confirm">Delete forever? This cannot be undone.</string>
+    <string name="delete_vault_confirm">Delete vault “%1$s” and all its contents forever? This cannot be undone.</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance">Appearance</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="language">Language</string>
+    <string name="language_system">System default</string>
+    <string name="language_ar">العربية</string>
+    <string name="language_en">English</string>
+    <string name="settings_security">Security</string>
+    <string name="auto_lock">Auto-lock</string>
+    <string name="auto_lock_immediate">Immediately when leaving the app</string>
+    <string name="auto_lock_1m">After 1 minute</string>
+    <string name="auto_lock_5m">After 5 minutes</string>
+    <string name="auto_lock_15m">After 15 minutes</string>
+    <string name="screenshots">Allow screenshots</string>
+    <string name="screenshots_summary">Disabled by default to protect content from screenshots and recent apps</string>
+    <string name="biometric_unlock">Biometric unlock</string>
+    <string name="biometric_unlock_summary">Open this vault with fingerprint or device unlock</string>
+    <string name="change_pin">Change PIN</string>
+    <string name="old_pin">Current PIN</string>
+    <string name="new_pin">New PIN</string>
+    <string name="pin_changed">PIN changed</string>
+    <string name="change_recovery">Change security questions</string>
+    <string name="recovery_changed">Security questions updated</string>
+    <string name="vault_management">Vault management</string>
+    <string name="delete_vault">Delete vault</string>
+    <string name="settings_storage">Storage</string>
+    <string name="storage_used">Space used</string>
+    <string name="purge_deleted_files">Purge trash files now</string>
+    <string name="settings_about">About</string>
+
+    <!-- About -->
+    <string name="about_version">Version %1$s</string>
+    <string name="about_rights">الحقوق للمهندس أسامة العمري</string>
+    <string name="about_description">Khaznati is a fully offline private vault for photos, videos, files, notes, accounts and money — stored in encrypted vaults on your device.</string>
+    <string name="about_contact">Contact the developer</string>
+    <string name="about_offline_note">The app requests no network permission — your data never leaves your device.</string>
+
+    <!-- Errors -->
+    <string name="error_key_locked">Vault is locked, please unlock again</string>
+    <string name="error_file_missing">File missing or corrupted</string>
+    <string name="error_import">Could not import this item</string>
+</resources>

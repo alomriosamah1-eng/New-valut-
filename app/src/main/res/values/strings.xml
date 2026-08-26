@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">خزنتي</string>
+
+    <!-- Common -->
+    <string name="cancel">إلغاء</string>
+    <string name="save">حفظ</string>
+    <string name="delete">حذف</string>
+    <string name="edit">تعديل</string>
+    <string name="confirm">تأكيد</string>
+    <string name="ok">حسناً</string>
+    <string name="search">بحث</string>
+    <string name="close">إغلاق</string>
+    <string name="share">مشاركة</string>
+    <string name="export">تصدير</string>
+    <string name="import_">استيراد</string>
+    <string name="favorite">مفضلة</string>
+    <string name="add_favorite">إضافة إلى المفضلة</string>
+    <string name="remove_favorite">إزالة من المفضلة</string>
+    <string name="restore">استعادة</string>
+    <string name="delete_forever">حذف نهائي</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="copied">تم النسخ</string>
+    <string name="loading">جارٍ التحميل…</string>
+    <string name="error_generic">حدث خطأ غير متوقع</string>
+    <string name="items_count">%1$d عنصر</string>
+    <string name="size_bytes">%1$.1f بايت</string>
+    <string name="size_kb">%1$.1f ك.ب</string>
+    <string name="size_mb">%1$.1f م.ب</string>
+    <string name="size_gb">%1$.2f ج.ب</string>
+    <string name="sort">ترتيب</string>
+    <string name="filter">تصفية</string>
+    <string name="all">الكل</string>
+
+    <!-- Gate / lock -->
+    <string name="gate_tagline">خزنتك الخاصة.. بياناتك ملكك وحدك</string>
+    <string name="vaults_title">الخزائن</string>
+    <string name="vaults_subtitle">اختر خزنة لفتحها</string>
+    <string name="create_vault">إنشاء خزنة جديدة</string>
+    <string name="unlock_vault">فتح الخزنة</string>
+    <string name="enter_pin">أدخل رمز PIN</string>
+    <string name="wrong_pin">رمز PIN غير صحيح</string>
+    <string name="unlock">فتح</string>
+    <string name="use_biometric">استخدم البصمة</string>
+    <string name="forgot_pin">نسيت الرمز؟</string>
+    <string name="locked_until">مقفل حتى %1$s</string>
+    <string name="attempts_left">المحاولات المتبقية قبل القفل المؤقت: %1$d</string>
+    <string name="biometric_title">فتح خزنتي</string>
+    <string name="biometric_subtitle">أثبت هويتك لفتح الخزنة</string>
+    <string name="biometric_negative">استخدام PIN</string>
+    <string name="biometric_unavailable">المصادقة الحيوية غير متاحة على هذا الجهاز</string>
+
+    <!-- Recovery -->
+    <string name="recovery_title">الاستعادة بأسئلة الأمان</string>
+    <string name="recovery_subtitle">أجب عن سؤالي الأمان لاستعادة الوصول</string>
+    <string name="recovery_answer">الإجابة</string>
+    <string name="recovery_failed">الإجابات غير صحيحة</string>
+    <string name="recovery_success_then_change_pin">تم التحقق! عيّن رمز PIN جديداً</string>
+
+    <!-- Onboarding / vault creation -->
+    <string name="onboarding_welcome">أهلاً بك في خزنتي</string>
+    <string name="onboarding_pitch">خزنة خاصة تعمل دون اتصال: صورك، ملفاتك، كلمات مرورك وأموالك — مشفّرة على جهازك فقط.</string>
+    <string name="onboarding_start">أنشئ خزنتك الأولى</string>
+    <string name="vault_name_label">اسم الخزنة</string>
+    <string name="vault_name_hint">مثال: الخزنة الشخصية</string>
+    <string name="choose_pin">اختر رمز PIN (4–12 رقماً)</string>
+    <string name="confirm_pin">أعد إدخال رمز PIN</string>
+    <string name="pin_mismatch">الرمزان غير متطابقين</string>
+    <string name="pin_weak">رمز PIN ضعيف: %1$s</string>
+    <string name="pin_weak_short">قصير جداً</string>
+    <string name="pin_weak_long">طويل جداً</string>
+    <string name="pin_weak_not_digits">يجب أن يكون أرقاماً فقط</string>
+    <string name="pin_weak_same">أرقام متكررة</string>
+    <string name="pin_weak_sequential">أرقام متسلسلة</string>
+    <string name="recovery_setup_title">أسئلة الأمان</string>
+    <string name="recovery_setup_subtitle">تُستخدم لاستعادة الوصول إذا نسيت رمز PIN. اختر إجابات لا ينساها سواك.</string>
+    <string name="recovery_q1">السؤال الأول</string>
+    <string name="recovery_q2">السؤال الثاني</string>
+    <string name="recovery_q1_hint">مثال: اسم مدرستك الأولى؟</string>
+    <string name="recovery_q2_hint">مثال: اسم مدينة وُلدت فيها؟</string>
+    <string name="recovery_a1_hint">الإجابة الأولى</string>
+    <string name="recovery_a2_hint">الإجابة الثانية</string>
+    <string name="finish">إنهاء</string>
+    <string name="vault_created">تم إنشاء الخزنة</string>
+    <string name="creating_vault">جارٍ إنشاء الخزنة وتشفير مفاتيحها…</string>
+
+    <!-- Home -->
+    <string name="home">الرئيسية</string>
+    <string name="media">الوسائط</string>
+    <string name="photos">الصور</string>
+    <string name="videos">الفيديوهات</string>
+    <string name="audio">الصوتيات</string>
+    <string name="notes">الملاحظات</string>
+    <string name="documents">المستندات</string>
+    <string name="accounts">الحسابات وكلمات المرور</string>
+    <string name="finance">المصاريف والديون</string>
+    <string name="expenses">المصاريف</string>
+    <string name="debts">الديون</string>
+    <string name="trash">سلة المحذوفات</string>
+    <string name="settings">الإعدادات</string>
+    <string name="about">حول التطبيق</string>
+    <string name="lock_now">قفل الآن</string>
+    <string name="home_greeting">خزنة: %1$s</string>
+
+    <!-- Media -->
+    <string name="import_media">استيراد وسائط</string>
+    <string name="import_media_dialog_title">بعد الاستيراد</string>
+    <string name="import_media_dialog_message">هل تريد حذف الملفات الأصلية من الجهاز؟ ستبقى النسخ المشفرة داخل الخزنة فقط.</string>
+    <string name="delete_originals">حذف الأصول</string>
+    <string name="keep_originals">إبقاء الأصول</string>
+    <string name="importing">جارٍ الاستيراد %1$d/%2$d</string>
+    <string name="import_done">تم استيراد %1$d عنصر</string>
+    <string name="import_failed_count">فشل استيراد %1$d عنصر</string>
+    <string name="delete_originals_consent_title">حذف الملفات الأصلية؟</string>
+    <string name="empty_media">لا توجد وسائط بعد</string>
+    <string name="empty_media_hint">اضغط + لاستيراد صور أو فيديوهات أو تسجيلات</string>
+    <string name="export_done">تم التصدير</string>
+    <string name="export_failed">فشل التصدير</string>
+    <string name="export_integrity_ok">تم التحقق من سلامة الملف (SHA-256)</string>
+    <string name="export_integrity_bad">تحذير: تعذر التحقق من سلامة الملف</string>
+    <string name="choose_export_folder">اختر مجلد التصدير</string>
+
+    <!-- Notes -->
+    <string name="new_note">ملاحظة جديدة</string>
+    <string name="note_title">العنوان</string>
+    <string name="note_body">اكتب ملاحظتك هنا…</string>
+    <string name="empty_notes">لا توجد ملاحظات</string>
+    <string name="empty_notes_hint">اضغط + لتدوين أول ملاحظة مشفرة</string>
+    <string name="note_saved">تم حفظ الملاحظة</string>
+
+    <!-- Documents -->
+    <string name="import_document">استيراد مستند</string>
+    <string name="empty_docs">لا توجد مستندات</string>
+    <string name="empty_docs_hint">استورد ملفات PDF أو Word أو أي ملفات أخرى</string>
+    <string name="open_document">فتح</string>
+
+    <!-- Accounts -->
+    <string name="new_account">حساب جديد</string>
+    <string name="account_label">اسم الحساب</string>
+    <string name="account_username">اسم المستخدم</string>
+    <string name="account_password">كلمة المرور</string>
+    <string name="account_url">الموقع (اختياري)</string>
+    <string name="account_notes">ملاحظات (اختياري)</string>
+    <string name="empty_accounts">لا توجد حسابات محفوظة</string>
+    <string name="empty_accounts_hint">احفظ حساباتك وكلمات مرورك مشفرة</string>
+    <string name="password_copied_warning">تم نسخ كلمة المرور — سيُمسح الحافظة تلقائياً</string>
+
+    <!-- Finance -->
+    <string name="new_expense">مصرف جديد</string>
+    <string name="new_debt">دين جديد</string>
+    <string name="expense_title">البيان</string>
+    <string name="amount">المبلغ</string>
+    <string name="currency">العملة</string>
+    <string name="category">التصنيف</string>
+    <string name="date">التاريخ</string>
+    <string name="income">دخل</string>
+    <string name="expense">مصرف</string>
+    <string name="debt_person">الشخص</string>
+    <string name="debt_direction_owed_to_me">لي عند الغير</string>
+    <string name="debt_direction_i_owe">عليّ للغير</string>
+    <string name="due_date">تاريخ الاستحقاق (اختياري)</string>
+    <string name="settled">مسدد</string>
+    <string name="not_settled">غير مسدد</string>
+    <string name="mark_settled">تعليم كمسدد</string>
+    <string name="total_income">إجمالي الدخل</string>
+    <string name="total_expenses">إجمالي المصاريف</string>
+    <string name="balance">الرصيد</string>
+    <string name="empty_finance">لا توجد سجلات مالية</string>
+    <string name="empty_finance_hint">سجّل مصاريفك وديونك لمتابعتها</string>
+
+    <!-- Search -->
+    <string name="search_hint">ابحث في الوسائط والملاحظات والمستندات والحسابات…</string>
+    <string name="search_empty">لا نتائج لـ«%1$s»</string>
+    <string name="search_results">النتائج</string>
+
+    <!-- Trash -->
+    <string name="empty_trash">السلة فارغة</string>
+    <string name="empty_trash_hint">العناصر المحذوفة تبقى هنا 30 يوماً قبل الحذف التلقائي</string>
+    <string name="empty_trash_now">تفريغ السلة</string>
+    <string name="empty_trash_confirm">سيتم حذف كل عناصر السلة نهائياً. لا يمكن التراجع.</string>
+    <string name="item_restored">تمت الاستعادة</string>
+    <string name="item_deleted_forever">تم الحذف نهائياً</string>
+    <string name="deleted_days_ago">حُذف قبل %1$d يوم</string>
+
+    <!-- Delete confirms -->
+    <string name="delete_confirm_title">حذف العنصر؟</string>
+    <string name="delete_confirm_message">سينتقل العنصر إلى سلة المحذوفات.</string>
+    <string name="delete_forever_confirm">حذف نهائي؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="delete_vault_confirm">حذف الخزنة «%1$s» وكل محتوياتها نهائياً؟ لا يمكن التراجع.</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance">المظهر</string>
+    <string name="theme">السمة</string>
+    <string name="theme_system">حسب النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="language">اللغة</string>
+    <string name="language_system">حسب النظام</string>
+    <string name="language_ar">العربية</string>
+    <string name="language_en">English</string>
+    <string name="settings_security">الأمان</string>
+    <string name="auto_lock">القفل التلقائي</string>
+    <string name="auto_lock_immediate">فور الخروج من التطبيق</string>
+    <string name="auto_lock_1m">بعد دقيقة</string>
+    <string name="auto_lock_5m">بعد 5 دقائق</string>
+    <string name="auto_lock_15m">بعد 15 دقيقة</string>
+    <string name="screenshots">السماح بلقطات الشاشة</string>
+    <string name="screenshots_summary">معطّل افتراضياً لحماية محتوياتك من الظهور في لقطات الشاشة والتطبيقات الأخيرة</string>
+    <string name="biometric_unlock">فتح بالبصمة</string>
+    <string name="biometric_unlock_summary">فتح هذه الخزنة بالبصمة أو قفل الشاشة</string>
+    <string name="change_pin">تغيير رمز PIN</string>
+    <string name="old_pin">الرمز الحالي</string>
+    <string name="new_pin">الرمز الجديد</string>
+    <string name="pin_changed">تم تغيير رمز PIN</string>
+    <string name="change_recovery">تغيير أسئلة الأمان</string>
+    <string name="recovery_changed">تم تحديث أسئلة الأمان</string>
+    <string name="vault_management">إدارة الخزائن</string>
+    <string name="delete_vault">حذف الخزنة</string>
+    <string name="settings_storage">التخزين</string>
+    <string name="storage_used">المساحة المستخدمة</string>
+    <string name="purge_deleted_files">حذف ملفات السلة الآن</string>
+    <string name="settings_about">حول</string>
+
+    <!-- About -->
+    <string name="about_version">الإصدار %1$s</string>
+    <string name="about_rights">الحقوق للمهندس أسامة العمري</string>
+    <string name="about_description">خزنتي تطبيق خاص يعمل دون اتصال بالكامل لحفظ الصور والفيديوهات والملفات والملاحظات والحسابات والمال في خزائن مشفرة على جهازك.</string>
+    <string name="about_contact">تواصل مع المطوّر</string>
+    <string name="about_offline_note">لا يطلب التطبيق أي صلاحية شبكة — بياناتك لا تغادر جهازك أبداً.</string>
+
+    <!-- Errors -->
+    <string name="error_key_locked">الخزنة مقفلة، أعد الفتح</string>
+    <string name="error_file_missing">الملف مفقود أو تالف</string>
+    <string name="error_import">تعذر استيراد هذا العنصر</string>
+</resources>

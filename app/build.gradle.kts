@@ -11,7 +11,7 @@ plugins {
 
 android {
     namespace = "com.khaznati.app"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.khaznati.app"
@@ -121,7 +121,7 @@ dependencies {
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.navigation.compose)
-    implementation(libs.biometric.ktx)
+    implementation(libs.biometric)
     implementation(libs.documentfile)
 
     // Persistence
