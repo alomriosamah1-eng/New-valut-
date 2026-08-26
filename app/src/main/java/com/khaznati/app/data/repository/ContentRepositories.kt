@@ -438,9 +438,3 @@ class SearchRepository @Inject constructor(
             hits
         }
 }
-
-/** Money helper: exact decimal totals (never float). */
-object Money {
-    fun sum(values: Iterable<BigDecimal>): BigDecimal =
-        values.fold(BigDecimal.ZERO) { acc, v -> acc.add(v) }
-}

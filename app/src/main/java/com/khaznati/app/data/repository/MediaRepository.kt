@@ -78,6 +78,14 @@ class MediaRepository @Inject constructor(
 
     fun observeTotalSize(vaultId: Long): Flow<Long> = mediaDao.observeTotalSize(vaultId)
 
+    fun observeCount(vaultId: Long): Flow<Int> = mediaDao.observeCount(vaultId)
+
+    /** Factory for ExoPlayer: decrypts the KHZT blob on the fly (seekable). */
+    fun playbackDataSourceFactory(vaultId: Long, relativePath: String): androidx.media3.datasource.DataSource.Factory =
+        androidx.media3.datasource.DataSource.Factory {
+            com.khaznati.app.data.media.VaultDataSource(fileStore, vaultId, relativePath)
+        }
+
     suspend fun importMedia(
         vaultId: Long,
         uris: List<Uri>,

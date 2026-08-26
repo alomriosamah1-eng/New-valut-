@@ -83,6 +83,9 @@ interface MediaDao {
     @Query("SELECT COUNT(*) FROM media WHERE vaultId = :vaultId AND deletedAt IS NULL AND type = :type")
     fun observeCountByType(vaultId: Long, type: Int): Flow<Int>
 
+    @Query("SELECT COUNT(*) FROM media WHERE vaultId = :vaultId AND deletedAt IS NULL")
+    fun observeCount(vaultId: Long): Flow<Int>
+
     @Query("SELECT COALESCE(SUM(sizeBytes), 0) FROM media WHERE vaultId = :vaultId AND deletedAt IS NULL")
     fun observeTotalSize(vaultId: Long): Flow<Long>
 

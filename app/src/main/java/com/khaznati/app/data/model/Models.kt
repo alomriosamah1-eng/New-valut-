@@ -211,6 +211,12 @@ fun DebtEntity.toDomain(key: ByteArray) = Debt(
     createdAt = createdAt,
 )
 
+/** Money helper: exact decimal totals (never float). */
+object Money {
+    fun sum(values: Iterable<BigDecimal>): BigDecimal =
+        values.fold(BigDecimal.ZERO) { acc, v -> acc.add(v) }
+}
+
 fun mediaTypeFromMime(mime: String?): Int? = when {
     mime == null -> null
     mime.startsWith("image/") -> MediaType.PHOTO
