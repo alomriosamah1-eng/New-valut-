@@ -196,14 +196,14 @@ fun MediaScreen(
         )
     }
 
+    val importedText = stringResource(R.string.import_done, ui.importedCount ?: 0)
+    val failedText = stringResource(R.string.import_failed_count, ui.failedCount ?: 0)
     if (!ui.importing && (ui.importedCount != null || ui.failedCount != null)) {
         val message = buildString {
-            ui.importedCount?.takeIf { it > 0 }?.let {
-                append(context.getString(R.string.import_done, it))
-            }
+            ui.importedCount?.takeIf { it > 0 }?.let { append(importedText) }
             ui.failedCount?.takeIf { it > 0 }?.let {
                 if (isNotEmpty()) append("\n")
-                append(context.getString(R.string.import_failed_count, it))
+                append(failedText)
             }
         }
         AlertDialog(

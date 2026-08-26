@@ -119,16 +119,17 @@ fun OnboardingScreen(
     var a1 by remember { mutableStateOf("") }
     var q2 by remember { mutableStateOf("") }
     var a2 by remember { mutableStateOf("") }
-    var errorText by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
+    var errorRes by remember { mutableStateOf<Int?>(null) }
 
+    val vaultCreatedText = stringResource(R.string.vault_created)
     androidx.compose.runtime.LaunchedEffect(state) {
         when (val s = state) {
             OnboardingUiState.Done -> {
-                android.widget.Toast.makeText(context, R.string.vault_created, android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(context, vaultCreatedText, android.widget.Toast.LENGTH_SHORT).show()
                 onDone()
             }
-            is OnboardingUiState.Error -> errorText = context.getString(s.messageRes)
-            else -> errorText = null
+            is OnboardingUiState.Error -> errorRes = s.messageRes
+            else -> errorRes = null
         }
     }
 
@@ -167,7 +168,7 @@ fun OnboardingScreen(
                     )
                     Spacer(Modifier.height(16.dp))
                     SectionHeader(stringResource(R.string.choose_pin))
-                    PinDots(length = pin.length, error = errorText != null)
+                    PinDots(length = pin.length, error = errorRes != null)
                     Spacer(Modifier.height(12.dp))
                     PinPad(
                         onKey = { pin = (pin + it).take(PinPolicy.MAX_LENGTH) },
@@ -175,15 +176,19 @@ fun OnboardingScreen(
                     )
                     Spacer(Modifier.height(16.dp))
                     SectionHeader(stringResource(R.string.confirm_pin))
-                    PinDots(length = pinConfirm.length, error = errorText != null)
+                    PinDots(length = pinConfirm.length, error = errorRes != null)
                     Spacer(Modifier.height(12.dp))
                     PinPad(
                         onKey = { pinConfirm = (pinConfirm + it).take(PinPolicy.MAX_LENGTH) },
                         onBackspace = { pinConfirm = pinConfirm.dropLast(1) },
                     )
-                    errorText?.let {
+                    errorRes?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            stringResource(it),
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodySmall,
+                        )
                     }
                     Spacer(Modifier.height(16.dp))
                     AccentGradientButton(
@@ -192,10 +197,10 @@ fun OnboardingScreen(
                             state !is OnboardingUiState.Creating,
                         onClick = {
                             if (pin == pinConfirm) {
-                                errorText = null
+                                errorRes = null
                                 step = 2
                             } else {
-                                errorText = context.getString(R.string.pin_mismatch)
+                                errorRes = R.string.pin_mismatch
                             }
                         },
                     )
@@ -219,9 +224,13 @@ fun OnboardingScreen(
                     GlassTextField(value = q2, onValueChange = { q2 = it }, label = stringResource(R.string.recovery_q2))
                     Spacer(Modifier.height(8.dp))
                     GlassTextField(value = a2, onValueChange = { a2 = it }, label = stringResource(R.string.recovery_a2_hint))
-                    errorText?.let {
+                    errorRes?.let {
                         Spacer(Modifier.height(8.dp))
-                        Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            stringResource(it),
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodySmall,
+                        )
                     }
                     Spacer(Modifier.height(16.dp))
                     AccentGradientButton(
@@ -232,7 +241,7 @@ fun OnboardingScreen(
                         },
                         enabled = state !is OnboardingUiState.Creating,
                         onClick = {
-                            errorText = null
+                            errorRes = null
                             viewModel.create(name, pin, pinConfirm, q1, a1, q2, a2)
                         },
                     )

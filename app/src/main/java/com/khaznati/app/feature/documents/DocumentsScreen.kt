@@ -209,7 +209,7 @@ fun DocumentsScreen(
                     ItemRow(
                         iconPainter = painterResource(R.drawable.ic_info),
                         title = doc.displayName,
-                        subtitle = "${Format.bytes(context, doc.sizeBytes)} • ${doc.mimeType}",
+                        subtitle = "${com.khaznati.app.core.util.formatBytes(doc.sizeBytes)} • ${doc.mimeType}",
                         favorite = doc.favorite,
                         onFavoriteToggle = { viewModel.toggleFavorite(doc) },
                         trailing = {

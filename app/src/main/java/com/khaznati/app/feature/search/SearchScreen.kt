@@ -89,6 +89,12 @@ fun SearchScreen(
 ) {
     val query by viewModel.query.collectAsState()
     val hits by viewModel.hits.collectAsState()
+    val labelMedia = stringResource(R.string.media)
+    val labelNotes = stringResource(R.string.notes)
+    val labelDocuments = stringResource(R.string.documents)
+    val labelAccounts = stringResource(R.string.accounts)
+    val labelExpenses = stringResource(R.string.expenses)
+    val labelDebts = stringResource(R.string.debts)
 
     Column(
         modifier = Modifier
@@ -131,12 +137,12 @@ fun SearchScreen(
                         title = hit.title,
                         subtitle = hit.subtitle.ifBlank {
                             when (hit.type) {
-                                SearchHitType.MEDIA -> LocalContext.current.getString(R.string.media)
-                                SearchHitType.NOTE -> LocalContext.current.getString(R.string.notes)
-                                SearchHitType.DOCUMENT -> LocalContext.current.getString(R.string.documents)
-                                SearchHitType.ACCOUNT -> LocalContext.current.getString(R.string.accounts)
-                                SearchHitType.EXPENSE -> LocalContext.current.getString(R.string.expenses)
-                                SearchHitType.DEBT -> LocalContext.current.getString(R.string.debts)
+                                SearchHitType.MEDIA -> labelMedia
+                                SearchHitType.NOTE -> labelNotes
+                                SearchHitType.DOCUMENT -> labelDocuments
+                                SearchHitType.ACCOUNT -> labelAccounts
+                                SearchHitType.EXPENSE -> labelExpenses
+                                SearchHitType.DEBT -> labelDebts
                             }
                         },
                         onClick = {

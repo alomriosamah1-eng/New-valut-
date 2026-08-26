@@ -261,6 +261,9 @@ private fun BiometricUnlockButton(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val bioTitle = stringResource(R.string.biometric_title)
+    val bioSubtitle = stringResource(R.string.biometric_subtitle)
+    val bioNegative = stringResource(R.string.biometric_negative)
     val canBiometric = BiometricManager.from(context)
         .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) == BiometricManager.BIOMETRIC_SUCCESS
 
@@ -282,9 +285,9 @@ private fun BiometricUnlockButton(
                     },
                 )
                 val info = BiometricPrompt.PromptInfo.Builder()
-                    .setTitle(context.getString(R.string.biometric_title))
-                    .setSubtitle(context.getString(R.string.biometric_subtitle))
-                    .setNegativeButtonText(context.getString(R.string.biometric_negative))
+                    .setTitle(bioTitle)
+                    .setSubtitle(bioSubtitle)
+                    .setNegativeButtonText(bioNegative)
                     .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
                     .build()
                 prompt.authenticate(info, BiometricPrompt.CryptoObject(cipher))

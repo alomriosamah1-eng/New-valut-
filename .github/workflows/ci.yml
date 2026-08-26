@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, test, lint, package
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle (with caching)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Ensure Android SDK platform 37 is installed
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$SDKMANAGER" --install "platforms;android-37.0" "build-tools;37.0.0" \
+            || echo "sdkmanager step failed — falling back to AGP auto-download"
+
+      - name: Unit tests (JVM + Robolectric)
+        run: ./gradlew test --stacktrace
+
+      - name: Lint (abortOnError)
+        run: ./gradlew lintDebug
+
+      - name: Debug APK
+        run: ./gradlew assembleDebug
+
+      - name: Release APK + AAB (R8 full mode, unsigned)
+        run: ./gradlew assembleRelease bundleRelease
+
+      - name: Upload artifacts (APK/AAB)
+        uses: actions/upload-artifact@v4
+        with:
+          name: khaznati-artifacts
+          if-no-files-found: error
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/release/app-release.apk
+            app/build/outputs/bundle/release/app-release.aab
+
+      - name: Upload reports (tests + lint)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            app/build/reports/
+            core/security/build/reports/

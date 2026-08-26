@@ -23,5 +23,8 @@ object Checksums {
     fun sha256Hex(bytes: ByteArray): String =
         MessageDigest.getInstance("SHA-256").digest(bytes).toHex()
 
+    /** Hex-encodes an already-computed digest (avoids accidental double hashing). */
+    fun hex(digestBytes: ByteArray): String = digestBytes.toHex()
+
     fun ByteArray.toHex(): String = joinToString("") { "%02x".format(it) }
 }

@@ -49,7 +49,7 @@ class AndroidKeystoreBiometricKeyProvider : BiometricKeyProvider {
     override fun createAuthBoundKey(alias: String) {
         deleteKey(alias)
         val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEYSTORE)
-        val spec = KeyGenParameterSpec.Builder(
+        val baseSpec = KeyGenParameterSpec.Builder(
             alias,
             KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,
         )
@@ -57,10 +57,26 @@ class AndroidKeystoreBiometricKeyProvider : BiometricKeyProvider {
             .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
             .setKeySize(256)
             .setUserAuthenticationRequired(true)
-            .setUserAuthenticationParameters(0, KeyProperties.AUTH_BIOMETRIC_STRONG)
             .setInvalidatedByBiometricEnrollment(true)
             .build()
-        generator.init(spec)
+        // setUserAuthenticationParameters (auth-per-use, BIOMETRIC_STRONG) needs API 30+;
+        // on API 26-29 the base spec still enforces auth-bound usage.
+        val finalSpec = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            KeyGenParameterSpec.Builder(
+                alias,
+                KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,
+            )
+                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                .setKeySize(256)
+                .setUserAuthenticationRequired(true)
+                .setUserAuthenticationParameters(0, KeyProperties.AUTH_BIOMETRIC_STRONG)
+                .setInvalidatedByBiometricEnrollment(true)
+                .build()
+        } else {
+            baseSpec
+        }
+        generator.init(finalSpec)
         generator.generateKey()
     }
 

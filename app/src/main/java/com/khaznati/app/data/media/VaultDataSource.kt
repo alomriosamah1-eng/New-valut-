@@ -17,6 +17,7 @@ import java.io.RandomAccessFile
  * cheap) — trading a little CPU for a small memory footprint, exactly what the
  * low-device budget calls for.
  */
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 class VaultDataSource(
     private val fileStore: EncryptedFileStore,
     private val vaultId: Long,

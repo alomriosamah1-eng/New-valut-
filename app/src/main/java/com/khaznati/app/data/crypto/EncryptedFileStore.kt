@@ -70,7 +70,7 @@ class EncryptedFileStore @Inject constructor(
             if (!temp.renameTo(target)) error("Could not finalize encrypted file")
             return EncryptResult(
                 relativePath = "$subDir/${target.name}",
-                sha256 = Checksums.sha256Hex(digest.digest()),
+                sha256 = Checksums.hex(digest.digest()),
                 sizeBytes = plaintextBytes,
             )
         } catch (t: Throwable) {
@@ -126,7 +126,7 @@ class EncryptedFileStore @Inject constructor(
         file.inputStream().use { input ->
             AesGcmCrypto.decryptStream(input, hashingOut, key)
         }
-        return Checksums.sha256Hex(digest.digest())
+        return Checksums.hex(digest.digest())
     }
 
     /** Random-access decrypted view used by media players and image loaders. */

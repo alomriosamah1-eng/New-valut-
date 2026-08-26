@@ -239,6 +239,9 @@ fun SettingsScreen(
 
     val canBiometric = BiometricManager.from(context)
         .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) == BiometricManager.BIOMETRIC_SUCCESS
+    val bioTitle = stringResource(R.string.biometric_title)
+    val bioSummary = stringResource(R.string.biometric_unlock_summary)
+    val bioCancel = stringResource(R.string.cancel)
 
     Column(
         modifier = Modifier
@@ -321,9 +324,9 @@ fun SettingsScreen(
                                     },
                                 )
                                 val info = BiometricPrompt.PromptInfo.Builder()
-                                    .setTitle(context.getString(R.string.biometric_title))
-                                    .setSubtitle(context.getString(R.string.biometric_unlock_summary))
-                                    .setNegativeButtonText(context.getString(R.string.cancel))
+                                    .setTitle(bioTitle)
+                                    .setSubtitle(bioSummary)
+                                    .setNegativeButtonText(bioCancel)
                                     .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
                                     .build()
                                 prompt.authenticate(info, BiometricPrompt.CryptoObject(cipher))
@@ -412,7 +415,7 @@ fun SettingsScreen(
         GlassCard(modifier = Modifier.fillMaxWidth()) {
             SettingsRow(
                 title = stringResource(R.string.storage_used),
-                subtitle = Format.bytes(context, storageBytes),
+                subtitle = com.khaznati.app.core.util.formatBytes(storageBytes),
                 onClick = null,
             )
             SettingsRow(
