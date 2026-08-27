@@ -1,5 +1,6 @@
 package com.khaznati.app.feature.finance
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,6 +21,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -74,7 +77,10 @@ class FinanceViewModel @Inject constructor(
     val tab: StateFlow<Int> = _tab.asStateFlow()
 
     private val _expenseFilter = MutableStateFlow(-1) // -1 all, 0 expense, 1 income
-    val expenseFilter: StateFlow<Int> = _expenseFilter.asStateFlow()
+    val expenseFilter: StateFlow<Int> = _expenseFilter
+
+    private val _messageRes = MutableStateFlow<Int?>(null)
+    val messageRes: StateFlow<Int?> = _messageRes.asStateFlow()
 
     val expenses: StateFlow<List<Expense>> = _expenseFilter
         .flatMapLatest { f -> financeRepository.observeExpenses(vaultId, f) }
@@ -94,15 +100,25 @@ class FinanceViewModel @Inject constructor(
         category: String,
         isIncome: Boolean,
         note: String,
-    ) {
-        val amountValue = amount.toBigDecimalOrNull() ?: return
-        if (title.isBlank()) return
-        viewModelScope.launch {
-            financeRepository.saveExpense(
-                vaultId, id, title, amountValue.toPlainString(), currency,
-                category.ifBlank { "—" }, isIncome, note, System.currentTimeMillis(),
-            )
+    ): Boolean {
+        val amountValue = amount.toBigDecimalOrNull()
+        if (amountValue == null || amountValue <= BigDecimal.ZERO) {
+            _messageRes.value = R.string.invalid_amount
+            return false
         }
+        if (title.isBlank()) {
+            _messageRes.value = R.string.required_title
+            return false
+        }
+        viewModelScope.launch {
+            runCatching {
+                financeRepository.saveExpense(
+                    vaultId, id, title, amountValue.toPlainString(), currency,
+                    category.ifBlank { "—" }, isIncome, note, System.currentTimeMillis(),
+                )
+            }.onFailure { _messageRes.value = R.string.error_generic }
+        }
+        return true
     }
 
     fun saveDebt(
@@ -112,15 +128,29 @@ class FinanceViewModel @Inject constructor(
         currency: String,
         owedToMe: Boolean,
         note: String,
-    ) {
-        val amountValue = amount.toBigDecimalOrNull() ?: return
-        if (person.isBlank()) return
-        viewModelScope.launch {
-            financeRepository.saveDebt(
-                vaultId, id, person, amountValue.toPlainString(), currency,
-                owedToMe, null, note,
-            )
+    ): Boolean {
+        val amountValue = amount.toBigDecimalOrNull()
+        if (amountValue == null || amountValue <= BigDecimal.ZERO) {
+            _messageRes.value = R.string.invalid_amount
+            return false
         }
+        if (person.isBlank()) {
+            _messageRes.value = R.string.required_title
+            return false
+        }
+        viewModelScope.launch {
+            runCatching {
+                financeRepository.saveDebt(
+                    vaultId, id, person, amountValue.toPlainString(), currency,
+                    owedToMe, null, note,
+                )
+            }.onFailure { _messageRes.value = R.string.error_generic }
+        }
+        return true
+    }
+
+    fun consumeMessage() {
+        _messageRes.value = null
     }
 
     fun toggleDebtSettled(debt: Debt) {
@@ -161,6 +191,15 @@ fun FinanceScreen(
     val expenses by viewModel.expenses.collectAsState()
     val debts by viewModel.debts.collectAsState()
     val expenseFilter by viewModel.expenseFilter.collectAsState()
+    val messageRes by viewModel.messageRes.collectAsState()
+    val context = LocalContext.current
+
+    LaunchedEffect(messageRes) {
+        messageRes?.let {
+            Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
+            viewModel.consumeMessage()
+        }
+    }
 
     var editingExpense by remember { mutableStateOf<Expense?>(null) }
     var editingDebt by remember { mutableStateOf<Debt?>(null) }
@@ -338,9 +377,10 @@ fun FinanceScreen(
                 editingExpense = null
             },
             onSave = { title, amount, currency, category, isIncome, note ->
-                viewModel.saveExpense(editingExpense?.id, title, amount, currency, category, isIncome, note)
-                adding = false
-                editingExpense = null
+                if (viewModel.saveExpense(editingExpense?.id, title, amount, currency, category, isIncome, note)) {
+                    adding = false
+                    editingExpense = null
+                }
             },
         )
     }
@@ -353,9 +393,10 @@ fun FinanceScreen(
                 editingDebt = null
             },
             onSave = { person, amount, currency, owedToMe, note ->
-                viewModel.saveDebt(editingDebt?.id, person, amount, currency, owedToMe, note)
-                adding = false
-                editingDebt = null
+                if (viewModel.saveDebt(editingDebt?.id, person, amount, currency, owedToMe, note)) {
+                    adding = false
+                    editingDebt = null
+                }
             },
         )
     }

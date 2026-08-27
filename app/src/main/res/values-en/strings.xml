@@ -150,6 +150,8 @@
     <string name="new_debt">New debt</string>
     <string name="expense_title">Description</string>
     <string name="amount">Amount</string>
+    <string name="invalid_amount">Enter a valid amount greater than zero</string>
+    <string name="required_title">Enter a title or name first</string>
     <string name="currency">Currency</string>
     <string name="category">Category</string>
     <string name="date">Date</string>

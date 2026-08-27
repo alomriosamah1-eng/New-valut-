@@ -208,8 +208,15 @@ class NoteEditViewModel @Inject constructor(
 
     fun save() {
         viewModelScope.launch {
-            notesRepository.save(vaultId, noteId.takeIf { it > 0 }, _title.value, _body.value)
-            if (noteId > 0) notesRepository.toggleFavorite(vaultId, noteId, _favorite.value)
+            val savedId = notesRepository.save(
+                vaultId,
+                noteId.takeIf { it > 0 },
+                _title.value,
+                _body.value,
+            )
+            // A newly inserted note has no route id yet; use the returned Room id
+            // so its favorite state is persisted just like an edited note.
+            notesRepository.toggleFavorite(vaultId, savedId, _favorite.value)
             _saved.value = true
         }
     }

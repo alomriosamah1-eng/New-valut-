@@ -150,6 +150,8 @@
     <string name="new_debt">دين جديد</string>
     <string name="expense_title">البيان</string>
     <string name="amount">المبلغ</string>
+    <string name="invalid_amount">أدخل مبلغاً صحيحاً أكبر من صفر</string>
+    <string name="required_title">أدخل عنواناً أو اسماً أولاً</string>
     <string name="currency">العملة</string>
     <string name="category">التصنيف</string>
     <string name="date">التاريخ</string>
