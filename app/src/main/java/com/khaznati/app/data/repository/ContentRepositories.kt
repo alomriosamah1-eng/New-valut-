@@ -119,18 +119,23 @@ class DocumentsRepository @Inject constructor(
         val payload = resolver.openInputStream(uri)?.use { input ->
             fileStore.encryptNew(vaultId, "docs", "kzt", input)
         } ?: return@withContext false
-        documentDao.insert(
-            DocumentEntity(
-                vaultId = vaultId,
-                displayName = displayName,
-                mimeType = mime,
-                sizeBytes = payload.sizeBytes,
-                relativePath = payload.relativePath,
-                sha256 = payload.sha256,
-                importedAt = System.currentTimeMillis(),
-            ),
-        )
-        true
+        try {
+            documentDao.insert(
+                DocumentEntity(
+                    vaultId = vaultId,
+                    displayName = displayName,
+                    mimeType = mime,
+                    sizeBytes = payload.sizeBytes,
+                    relativePath = payload.relativePath,
+                    sha256 = payload.sha256,
+                    importedAt = System.currentTimeMillis(),
+                ),
+            )
+            true
+        } catch (t: Throwable) {
+            fileStore.delete(vaultId, payload.relativePath)
+            throw t
+        }
     }
 
     /** Decrypts into cacheDir/open for ACTION_VIEW via FileProvider. Wiped on lock. */

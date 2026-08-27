@@ -32,7 +32,19 @@ class EncryptedFileStore @Inject constructor(
     /** Key access for the playback DataSource; throws when the vault is not unlocked. */
     fun requireKeyForPlayback(vaultId: Long): ByteArray = keyManager.requireKey(vaultId)
 
-    fun fileFor(vaultId: Long, relativePath: String): File = File(vaultDir(vaultId), relativePath)
+    /**
+     * Resolves a vault-relative path without allowing traversal outside the vault.
+     * Paths originate in Room, but the database itself is not a trust boundary.
+     */
+    fun fileFor(vaultId: Long, relativePath: String): File {
+        require(relativePath.isNotBlank()) { "Vault-relative path must not be blank" }
+        val root = vaultDir(vaultId).canonicalFile
+        val candidate = File(root, relativePath).canonicalFile
+        require(candidate.toPath().startsWith(root.toPath())) {
+            "Vault-relative path escapes vault directory"
+        }
+        return candidate
+    }
 
     /**
      * Encrypts [source] into a new blob under [subDir] and returns the vault-relative path.
