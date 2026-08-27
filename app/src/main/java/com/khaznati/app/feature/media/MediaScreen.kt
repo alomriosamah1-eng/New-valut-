@@ -3,9 +3,9 @@ package com.khaznati.app.feature.media
 import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
-import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,12 +19,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -82,9 +84,13 @@ fun MediaScreen(
     var confirmDelete by remember { mutableStateOf<MediaItem?>(null) }
     var exportTarget by remember { mutableStateOf<MediaItem?>(null) }
 
+    // ACTION_GET_CONTENT: opens the system chooser with the device's gallery/apps
+    // (PickVisualMedia falls back to the Documents UI — Google Drive — on devices
+    // without the Photo Picker, which users perceived as "wrong app, cannot import").
     val pickMedia = rememberLauncherForActivityResult(
-        ActivityResultContracts.PickMultipleVisualMedia(100),
+        ActivityResultContracts.GetMultipleContents(),
     ) { uris -> if (uris.isNotEmpty()) viewModel.importUris(uris) }
+    var showImportChooser by remember { mutableStateOf(false) }
 
     val deleteOriginalsLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartIntentSenderForResult(),
@@ -147,8 +153,8 @@ fun MediaScreen(
         } else {
             LazyVerticalGrid(
                 columns = GridCells.Fixed(3),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
                 contentPadding = PaddingValues(bottom = 96.dp),
             ) {
                 items(items, key = { it.id }) { item ->
@@ -167,11 +173,7 @@ fun MediaScreen(
         GlassFab(
             icon = Icons.Filled.Add,
             contentDescription = stringResource(R.string.import_media),
-            onClick = {
-                pickMedia.launch(
-                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo),
-                )
-            },
+            onClick = { showImportChooser = true },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(24.dp),
@@ -179,6 +181,42 @@ fun MediaScreen(
     }
 
     // ----- dialogs -----
+
+    if (showImportChooser) {
+        AlertDialog(
+            onDismissRequest = { showImportChooser = false },
+            title = { Text(stringResource(R.string.import_media)) },
+            text = {
+                Column {
+                    ImportOption(
+                        iconRes = R.drawable.ic_photo,
+                        label = stringResource(R.string.photos),
+                        onClick = {
+                            showImportChooser = false
+                            pickMedia.launch("image/*")
+                        },
+                    )
+                    ImportOption(
+                        iconRes = R.drawable.ic_video,
+                        label = stringResource(R.string.videos),
+                        onClick = {
+                            showImportChooser = false
+                            pickMedia.launch("video/*")
+                        },
+                    )
+                    ImportOption(
+                        iconRes = R.drawable.ic_audio,
+                        label = stringResource(R.string.audio),
+                        onClick = {
+                            showImportChooser = false
+                            pickMedia.launch("audio/*")
+                        },
+                    )
+                }
+            },
+            confirmButton = {},
+        )
+    }
 
     if (ui.importing) {
         AlertDialog(
@@ -362,6 +400,17 @@ private fun MediaThumb(
                 )
             }
         }
+        if (item.favorite) {
+            Icon(
+                imageVector = Icons.Filled.Star,
+                contentDescription = null,
+                tint = com.khaznati.app.core.designsystem.theme.WarnAmber,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(5.dp)
+                    .size(16.dp),
+            )
+        }
         if (item.type == MediaType.AUDIO && item.thumbRelativePath == null) {
             Icon(
                 painter = androidx.compose.ui.res.painterResource(R.drawable.ic_audio),
@@ -372,5 +421,27 @@ private fun MediaThumb(
                     .size(36.dp),
             )
         }
+    }
+}
+
+
+@Composable
+private fun ImportOption(iconRes: Int, label: String, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp, horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            painter = androidx.compose.ui.res.painterResource(iconRes),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(22.dp),
+        )
+        Spacer(Modifier.width(12.dp))
+        Text(label, style = MaterialTheme.typography.bodyLarge)
     }
 }

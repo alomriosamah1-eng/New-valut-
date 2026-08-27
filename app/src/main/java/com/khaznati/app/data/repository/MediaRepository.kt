@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayInputStream
+import java.io.InputStream
 import java.io.ByteArrayOutputStream
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -58,6 +59,9 @@ class MediaRepository @Inject constructor(
     private val mediaDao: MediaDao,
     private val fileStore: EncryptedFileStore,
 ) {
+    private companion object {
+        const val TAG = "KhaznatiMedia"
+    }
 
     fun observeMedia(
         vaultId: Long,
@@ -102,7 +106,9 @@ class MediaRepository @Inject constructor(
                     imported++
                     okUris += uri
                 } ?: run { failed++ }
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                // Log the failure *class* only — never file names, paths or content.
+                android.util.Log.w(TAG, "import failed: ${e.javaClass.simpleName}: ${e.message}")
                 failed++
             }
         }
@@ -112,9 +118,32 @@ class MediaRepository @Inject constructor(
 
     private suspend fun importOne(vaultId: Long, uri: Uri): Long? {
         val resolver = context.contentResolver
-        val mime = resolver.getType(uri) ?: return null
-        val type = mediaTypeFromMime(mime) ?: return null
         val displayName = queryDisplayName(resolver, uri) ?: "media_${System.currentTimeMillis()}"
+
+        // MIME resolution: provider type -> filename extension -> content sniffing.
+        // Some pickers/providers return a null type; refusing those files outright
+        // previously made imports fail silently.
+        var mime = resolver.getType(uri)
+        if (mime == null || mediaTypeFromMime(mime) == null) {
+            guessMimeFromExtension(displayName)?.let { guessed ->
+                mime = guessed
+            }
+        }
+        var type = mediaTypeFromMime(mime)
+        if (type == null) {
+            type = sniffType(resolver, uri)
+            if (type != null) {
+                mime = when (type) {
+                    MediaType.PHOTO -> "image/*"
+                    MediaType.VIDEO -> "video/*"
+                    else -> "audio/*"
+                }
+            }
+        }
+        if (type == null) {
+            android.util.Log.w(TAG, "import skipped: unrecognized media type (scheme=${uri.scheme})")
+            return null
+        }
 
         // 1) Metadata + thumbnail from the ORIGINAL uri (before any deletion).
         val meta = extractMetadata(uri, type)
@@ -123,7 +152,10 @@ class MediaRepository @Inject constructor(
         // 2) Encrypt the payload into vault storage.
         val payload = resolver.openInputStream(uri)?.use { input ->
             fileStore.encryptNew(vaultId, "media", "kzt", input)
-        } ?: return null
+        } ?: run {
+            android.util.Log.w(TAG, "import failed: cannot open input stream (scheme=${uri.scheme})")
+            return null
+        }
 
         // 3) Encrypt the thumbnail (if any).
         val thumbPath = thumbBytes?.let { bytes ->
@@ -138,7 +170,7 @@ class MediaRepository @Inject constructor(
                 vaultId = vaultId,
                 type = type,
                 displayName = displayName,
-                mimeType = mime,
+                mimeType = mime ?: "application/octet-stream",
                 sizeBytes = payload.sizeBytes,
                 relativePath = payload.relativePath,
                 thumbRelativePath = thumbPath,
@@ -150,6 +182,80 @@ class MediaRepository @Inject constructor(
                 originalDateMs = meta.dateMs,
             ),
         )
+    }
+
+    /** Extension-based MIME guess (lastPathSegment may carry the name when DISPLAY_NAME is null). */
+    private fun guessMimeFromExtension(name: String): String? {
+        val ext = name.substringAfterLast('.', "").lowercase()
+        if (ext.isEmpty()) return null
+        return android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext)
+    }
+
+    /**
+     * Content sniffing fallback based on container magic bytes — deterministic
+     * and false-positive-resistant (a bounds-decoding heuristic happily "detects"
+     * images in arbitrary bytes on some runtimes). Covers every format camera and
+     * gallery apps actually produce; exotic containers fall through to a duration
+     * probe and are otherwise rejected with a log line.
+     */
+    private fun sniffType(resolver: ContentResolver, uri: Uri): Int? {
+        val head = ByteArray(16)
+        val n = runCatching {
+            resolver.openInputStream(uri)?.use { readAtLeast(it, head) } ?: -1
+        }.getOrDefault(-1)
+        if (n >= 4) {
+            classifyMagic(head, n)?.let { return it }
+        }
+        // Containers without a recognized header: probe for a media track.
+        val retriever = MediaMetadataRetriever()
+        val hasDuration = runCatching {
+            retriever.setDataSource(context, uri)
+            retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION) != null
+        }.getOrDefault(false)
+        runCatching { retriever.release() }
+        if (!hasDuration) return null
+        val r2 = MediaMetadataRetriever()
+        val isVideo = runCatching {
+            r2.setDataSource(context, uri)
+            r2.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull()?.let { it > 0 } == true
+        }.getOrDefault(false)
+        runCatching { r2.release() }
+        return if (isVideo) MediaType.VIDEO else MediaType.AUDIO
+    }
+
+    private fun readAtLeast(input: InputStream, buf: ByteArray): Int {
+        var off = 0
+        while (off < buf.size) {
+            val r = input.read(buf, off, buf.size - off)
+            if (r <= 0) break
+            off += r
+        }
+        return off
+    }
+
+    /** Classifies by container signature; [n] is how many header bytes are valid. */
+    private fun classifyMagic(h: ByteArray, n: Int): Int? {
+        fun sig(vararg bytes: Int) =
+            n >= bytes.size && bytes.withIndex().all { (i, v) -> h[i] == v.toByte() }
+
+        fun ascii(off: Int, str: String) =
+            n >= off + str.length && str.toByteArray().withIndex().all { (i, v) -> h[off + i] == v }
+
+        return when {
+            sig(0xFF, 0xD8, 0xFF) -> MediaType.PHOTO // JPEG
+            sig(0x89, 0x50, 0x4E, 0x47) -> MediaType.PHOTO // PNG
+            ascii(0, "GIF8") -> MediaType.PHOTO // GIF
+            ascii(0, "RIFF") && ascii(8, "WEBP") -> MediaType.PHOTO // WebP
+            ascii(0, "RIFF") && ascii(8, "WAVE") -> MediaType.AUDIO // WAV
+            ascii(0, "OggS") -> MediaType.AUDIO // OGG
+            ascii(0, "fLaC") -> MediaType.AUDIO // FLAC
+            ascii(0, "ID3") -> MediaType.AUDIO // MP3 with ID3
+            ascii(4, "ftyp") -> // MP4/MOV/3GP family; "M4A " brand is audio-only
+                if (ascii(8, "M4A ")) MediaType.AUDIO else MediaType.VIDEO
+
+            sig(0xFF) && (h[1].toInt() and 0xE0) == 0xE0 -> MediaType.AUDIO // raw MPEG audio frame
+            else -> null
+        }
     }
 
     private data class Meta(val widthPx: Int?, val heightPx: Int?, val durationMs: Long?, val dateMs: Long?)

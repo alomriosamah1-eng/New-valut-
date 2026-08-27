@@ -1,7 +1,11 @@
 package com.khaznati.app.feature.onboarding
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,8 +22,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -46,7 +52,13 @@ sealed interface OnboardingUiState {
     data object Editing : OnboardingUiState
     data object Creating : OnboardingUiState
     data object Done : OnboardingUiState
-    data class Error(val messageRes: Int) : OnboardingUiState
+
+    /**
+     * [token] makes every error instance unique so MutableStateFlow re-emits
+     * even when the same error happens twice in a row (StateFlow conflates
+     * equal values, which previously hid repeated errors from the UI).
+     */
+    data class Error(val messageRes: Int, val token: Long = System.nanoTime()) : OnboardingUiState
 }
 
 @HiltViewModel
@@ -140,7 +152,13 @@ fun OnboardingScreen(
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Spacer(Modifier.height(40.dp))
+        Spacer(Modifier.height(32.dp))
+        if (step > 0) {
+            StepIndicator(current = step)
+            Spacer(Modifier.height(20.dp))
+        } else {
+            Spacer(Modifier.height(8.dp))
+        }
         when (step) {
             0 -> {
                 Text(stringResource(R.string.onboarding_welcome), style = MaterialTheme.typography.headlineMedium)
@@ -249,5 +267,30 @@ fun OnboardingScreen(
             }
         }
         Spacer(Modifier.height(32.dp))
+    }
+}
+
+
+@Composable
+private fun StepIndicator(current: Int, modifier: Modifier = Modifier) {
+    val total = 2
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+    ) {
+        for (i in 1..total) {
+            val active = i <= current
+            val base = Modifier
+                .weight(1f)
+                .height(6.dp)
+                .clip(RoundedCornerShape(50))
+            Box(
+                modifier = if (active) {
+                    base.background(com.khaznati.app.core.designsystem.theme.KhaznatiBrushes.accent)
+                } else {
+                    base.background(MaterialTheme.colorScheme.surfaceVariant)
+                },
+            )
+        }
     }
 }
