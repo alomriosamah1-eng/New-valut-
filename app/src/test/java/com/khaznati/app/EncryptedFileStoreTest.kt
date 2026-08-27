@@ -132,6 +132,17 @@ class EncryptedFileStoreTest {
     }
 
     @Test
+    fun `vault paths cannot escape the vault directory`() {
+        var failed = false
+        try {
+            store.fileFor(vaultId, "../outside.kzt")
+        } catch (_: IllegalArgumentException) {
+            failed = true
+        }
+        assertTrue(failed)
+    }
+
+    @Test
     fun `delete removes blobs and deleteVault wipes directory`() {
         val a = "aaa".toByteArray().inputStream().use { store.encryptNew(vaultId, "media", "kzt", it) }
         val b = "bbb".toByteArray().inputStream().use { store.encryptNew(vaultId, "thumbs", "kzt", it) }

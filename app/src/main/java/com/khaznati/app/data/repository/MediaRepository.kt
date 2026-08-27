@@ -356,18 +356,26 @@ class MediaRepository @Inject constructor(
         val longest = maxOf(src.width, src.height)
         if (longest <= maxSide) return src
         val scale = maxSide.toFloat() / longest
-        return Bitmap.createScaledBitmap(
+        val scaled = Bitmap.createScaledBitmap(
             src,
             (src.width * scale).toInt().coerceAtLeast(1),
             (src.height * scale).toInt().coerceAtLeast(1),
             true,
         )
+        if (!src.isRecycled && src !== scaled) src.recycle()
+        return scaled
     }
 
     private fun toJpeg(bitmap: Bitmap): ByteArray? {
         val out = ByteArrayOutputStream()
-        val ok = bitmap.compress(Bitmap.CompressFormat.JPEG, 80, out)
-        return if (ok) out.toByteArray() else null
+        return try {
+            val ok = bitmap.compress(Bitmap.CompressFormat.JPEG, 80, out)
+            if (ok) out.toByteArray() else null
+        } finally {
+            // Thumbnails and video frames can be large; they are not retained after
+            // the encrypted thumbnail bytes have been produced.
+            if (!bitmap.isRecycled) bitmap.recycle()
+        }
     }
 
     private fun queryDisplayName(resolver: ContentResolver, uri: Uri): String? {
