@@ -157,31 +157,38 @@ class MediaRepository @Inject constructor(
             return null
         }
 
-        // 3) Encrypt the thumbnail (if any).
-        val thumbPath = thumbBytes?.let { bytes ->
-            ByteArrayInputStream(bytes).use { input ->
-                fileStore.encryptNew(vaultId, "thumbs", "kzt", input).relativePath
+        var thumbPath: String? = null
+        try {
+            // 3) Encrypt the thumbnail (if any).
+            thumbPath = thumbBytes?.let { bytes ->
+                ByteArrayInputStream(bytes).use { input ->
+                    fileStore.encryptNew(vaultId, "thumbs", "kzt", input).relativePath
+                }
             }
-        }
 
-        // 4) Index.
-        return mediaDao.insert(
-            MediaItemEntity(
-                vaultId = vaultId,
-                type = type,
-                displayName = displayName,
-                mimeType = mime ?: "application/octet-stream",
-                sizeBytes = payload.sizeBytes,
-                relativePath = payload.relativePath,
-                thumbRelativePath = thumbPath,
-                widthPx = meta.widthPx,
-                heightPx = meta.heightPx,
-                durationMs = meta.durationMs,
-                sha256 = payload.sha256,
-                importedAt = System.currentTimeMillis(),
-                originalDateMs = meta.dateMs,
-            ),
-        )
+            // 4) Index only after every encrypted blob is complete. If Room rejects
+            // the row, remove both blobs so a failed import cannot leak orphan files.
+            return mediaDao.insert(
+                MediaItemEntity(
+                    vaultId = vaultId,
+                    type = type,
+                    displayName = displayName,
+                    mimeType = mime ?: "application/octet-stream",
+                    sizeBytes = payload.sizeBytes,
+                    relativePath = payload.relativePath,
+                    thumbRelativePath = thumbPath,
+                    widthPx = meta.widthPx,
+                    heightPx = meta.heightPx,
+                    durationMs = meta.durationMs,
+                    sha256 = payload.sha256,
+                    importedAt = System.currentTimeMillis(),
+                    originalDateMs = meta.dateMs,
+                ),
+            )
+        } catch (t: Throwable) {
+            fileStore.delete(vaultId, payload.relativePath, thumbPath)
+            throw t
+        }
     }
 
     /** Extension-based MIME guess (lastPathSegment may carry the name when DISPLAY_NAME is null). */

@@ -28,7 +28,7 @@ object KhaznatiBrushes {
         )
     val darkBackground: Brush
         get() = Brush.linearGradient(
-            colors = listOf(NavyDeep, NavyMid, Color(0xFF12203C), NavyDeep),
+            colors = listOf(Color(0xFF070D18), Color(0xFF0D1730), Color(0xFF142442), Color(0xFF080F1E)),
         )
     val lightCard: Brush
         get() = Brush.linearGradient(
@@ -36,7 +36,7 @@ object KhaznatiBrushes {
         )
     val darkCard: Brush
         get() = Brush.linearGradient(
-            colors = listOf(Color(0x2EFFFFFF), Color(0x1AFFFFFF), Color(0x14FFFFFF)),
+            colors = listOf(Color(0xFF1B2A45), Color(0xFF16243C), Color(0xFF122039)),
         )
     val lightBorder: Brush
         get() = Brush.linearGradient(
@@ -44,7 +44,7 @@ object KhaznatiBrushes {
         )
     val darkBorder: Brush
         get() = Brush.linearGradient(
-            colors = listOf(Color(0x59FFFFFF), Color(0x14FFFFFF), Color(0x33FFFFFF)),
+            colors = listOf(Color(0xFF5C76A6), Color(0xFF3F5885), Color(0xFF4B6798)),
         )
     val accent: Brush
         get() = Brush.linearGradient(colors = listOf(SkyAccent, VioletAccent))

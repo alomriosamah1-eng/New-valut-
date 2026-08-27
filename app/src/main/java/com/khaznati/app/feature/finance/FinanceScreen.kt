@@ -127,6 +127,18 @@ class FinanceViewModel @Inject constructor(
         viewModelScope.launch { financeRepository.setDebtSettled(vaultId, debt.id, !debt.settled) }
     }
 
+    fun toggleExpenseFavorite(expense: Expense) {
+        viewModelScope.launch {
+            financeRepository.toggleExpenseFavorite(vaultId, expense.id, !expense.favorite)
+        }
+    }
+
+    fun toggleDebtFavorite(debt: Debt) {
+        viewModelScope.launch {
+            financeRepository.toggleDebtFavorite(vaultId, debt.id, !debt.favorite)
+        }
+    }
+
     fun softDeleteExpense(expense: Expense) {
         viewModelScope.launch { financeRepository.softDeleteExpense(vaultId, expense.id) }
     }
@@ -215,6 +227,7 @@ fun FinanceScreen(
                                 formatMoney(expense.amount, expense.currency),
                             ).joinToString(" • "),
                             favorite = expense.favorite,
+                            onFavoriteToggle = { viewModel.toggleExpenseFavorite(expense) },
                             trailing = {
                                 Text(
                                     text = (if (expense.isIncome) "+" else "-") +
@@ -271,6 +284,7 @@ fun FinanceScreen(
                                 debt.dueDateMs?.let { Format.date(it) },
                             ).joinToString(" • "),
                             favorite = debt.favorite,
+                            onFavoriteToggle = { viewModel.toggleDebtFavorite(debt) },
                             trailing = {
                                 Column(horizontalAlignment = Alignment.End) {
                                     StatusPill(
@@ -334,7 +348,10 @@ fun FinanceScreen(
     if ((adding && tab == 1) || editingDebt != null) {
         DebtDialog(
             initial = editingDebt,
-            onDismiss = { editingDebt = null },
+            onDismiss = {
+                adding = false
+                editingDebt = null
+            },
             onSave = { person, amount, currency, owedToMe, note ->
                 viewModel.saveDebt(editingDebt?.id, person, amount, currency, owedToMe, note)
                 adding = false
