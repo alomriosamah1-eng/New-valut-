@@ -48,6 +48,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -234,8 +236,16 @@ fun MediaScreen(
         )
     }
 
-    val importedText = stringResource(R.string.import_done, ui.importedCount ?: 0)
-    val failedText = stringResource(R.string.import_failed_count, ui.failedCount ?: 0)
+    val importedText = pluralStringResource(
+        R.plurals.import_done,
+        ui.importedCount ?: 0,
+        ui.importedCount ?: 0,
+    )
+    val failedText = pluralStringResource(
+        R.plurals.import_failed_count,
+        ui.failedCount ?: 0,
+        ui.failedCount ?: 0,
+    )
     if (!ui.importing && (ui.importedCount != null || ui.failedCount != null)) {
         val message = buildString {
             ui.importedCount?.takeIf { it > 0 }?.let { append(importedText) }

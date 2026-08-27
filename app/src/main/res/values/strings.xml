@@ -23,7 +23,14 @@
     <string name="copied">تم النسخ</string>
     <string name="loading">جارٍ التحميل…</string>
     <string name="error_generic">حدث خطأ غير متوقع</string>
-    <string name="items_count">%1$d عنصر</string>
+    <plurals name="items_count">
+        <item quantity="zero">لا عناصر</item>
+        <item quantity="one">عنصر واحد</item>
+        <item quantity="two">عنصران</item>
+        <item quantity="few">%1$d عناصر</item>
+        <item quantity="many">%1$d عنصراً</item>
+        <item quantity="other">%1$d عنصر</item>
+    </plurals>
     <string name="size_bytes">%1$.1f بايت</string>
     <string name="size_kb">%1$.1f ك.ب</string>
     <string name="size_mb">%1$.1f م.ب</string>
@@ -109,8 +116,20 @@
     <string name="delete_originals">حذف الأصول</string>
     <string name="keep_originals">إبقاء الأصول</string>
     <string name="importing">جارٍ الاستيراد %1$d/%2$d</string>
-    <string name="import_done">تم استيراد %1$d عنصر</string>
-    <string name="import_failed_count">فشل استيراد %1$d عنصر</string>
+    <plurals name="import_done">
+        <item quantity="one">تم استيراد عنصر واحد</item>
+        <item quantity="two">تم استيراد عنصرين</item>
+        <item quantity="few">تم استيراد %1$d عناصر</item>
+        <item quantity="many">تم استيراد %1$d عنصراً</item>
+        <item quantity="other">تم استيراد %1$d عنصر</item>
+    </plurals>
+    <plurals name="import_failed_count">
+        <item quantity="one">فشل استيراد عنصر واحد</item>
+        <item quantity="two">فشل استيراد عنصرين</item>
+        <item quantity="few">فشل استيراد %1$d عناصر</item>
+        <item quantity="many">فشل استيراد %1$d عنصراً</item>
+        <item quantity="other">فشل استيراد %1$d عنصر</item>
+    </plurals>
     <string name="delete_originals_consent_title">حذف الملفات الأصلية؟</string>
     <string name="empty_media">لا توجد وسائط بعد</string>
     <string name="empty_media_hint">اضغط + لاستيراد صور أو فيديوهات أو تسجيلات</string>
@@ -182,7 +201,13 @@
     <string name="empty_trash_confirm">سيتم حذف كل عناصر السلة نهائياً. لا يمكن التراجع.</string>
     <string name="item_restored">تمت الاستعادة</string>
     <string name="item_deleted_forever">تم الحذف نهائياً</string>
-    <string name="deleted_days_ago">حُذف قبل %1$d يوم</string>
+    <plurals name="deleted_days_ago">
+        <item quantity="one">حُذف قبل يوم واحد</item>
+        <item quantity="two">حُذف قبل يومين</item>
+        <item quantity="few">حُذف قبل %1$d أيام</item>
+        <item quantity="many">حُذف قبل %1$d يوماً</item>
+        <item quantity="other">حُذف قبل %1$d يوم</item>
+    </plurals>
 
     <!-- Delete confirms -->
     <string name="delete_confirm_title">حذف العنصر؟</string>

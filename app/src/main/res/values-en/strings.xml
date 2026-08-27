@@ -23,7 +23,10 @@
     <string name="copied">Copied</string>
     <string name="loading">Loading…</string>
     <string name="error_generic">An unexpected error occurred</string>
-    <string name="items_count">%1$d items</string>
+    <plurals name="items_count">
+        <item quantity="one">1 item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
     <string name="size_bytes">%1$.1f B</string>
     <string name="size_kb">%1$.1f KB</string>
     <string name="size_mb">%1$.1f MB</string>
@@ -109,8 +112,14 @@
     <string name="delete_originals">Delete originals</string>
     <string name="keep_originals">Keep originals</string>
     <string name="importing">Importing %1$d/%2$d</string>
-    <string name="import_done">Imported %1$d items</string>
-    <string name="import_failed_count">Failed to import %1$d items</string>
+    <plurals name="import_done">
+        <item quantity="one">Imported 1 item</item>
+        <item quantity="other">Imported %1$d items</item>
+    </plurals>
+    <plurals name="import_failed_count">
+        <item quantity="one">Failed to import 1 item</item>
+        <item quantity="other">Failed to import %1$d items</item>
+    </plurals>
     <string name="delete_originals_consent_title">Delete original files?</string>
     <string name="empty_media">No media yet</string>
     <string name="empty_media_hint">Tap + to import photos, videos or recordings</string>
@@ -182,7 +191,10 @@
     <string name="empty_trash_confirm">All trash items will be deleted forever. This cannot be undone.</string>
     <string name="item_restored">Restored</string>
     <string name="item_deleted_forever">Deleted forever</string>
-    <string name="deleted_days_ago">Deleted %1$d days ago</string>
+    <plurals name="deleted_days_ago">
+        <item quantity="one">Deleted 1 day ago</item>
+        <item quantity="other">Deleted %1$d days ago</item>
+    </plurals>
 
     <!-- Delete confirms -->
     <string name="delete_confirm_title">Delete item?</string>
